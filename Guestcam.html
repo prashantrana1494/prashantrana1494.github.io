@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guestcam</title>
+
+    <style>
+   
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+      .btn {
+            background-color: transparent;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #e5e5e5;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+             background-color: white;
+    z-index: 100;
+            justify-content: space-between;
+            padding: 10px 20px;
+            max-width: 1200px;
+    margin: 0 auto;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-getstarted {
+            background-color: #6d3fc0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-getstarted:hover {
+            background-color: #5a2fa8;
+        }
+    </style>
+
+    <!-- Style for Animated Brand Tags-->
+    <style>
+  .marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    gap: 100px;
+    animation: scroll 30s linear infinite;
+  }
+
+  .marquee-set {
+    display: inline-flex;
+    gap: 100px;
+  }
+
+  .marquee-track img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    opacity: 1;
+  }
+
+  .marquee-track img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+
+  @keyframes scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+    </style>
+    <!--Style for Images-->
+    <style>
+  .events-section {
+    padding: 40px 20px;
+  }
+
+  .events-section h2 {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .events-section p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 24px;
+  }
+
+  .events-grid {
+    display: flex;
+    gap: 16px;
+  }
+
+  .event-card {
+    position: relative;
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .event-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .event-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .event-card-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white;
+    padding: 40px 16px 16px;
+  }
+
+  .event-card-text h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .event-card-text a {
+    font-size: 13px;
+    color: white;
+    text-decoration: underline;
+  }
+</style>
+<!--Style for feature bar-->
+  <style>
+  .features-bar {
+    margin-top: 40px;
+    width: 100%;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .feature-item span.icon {
+    font-size: 20px;
+  }
+</style>
+<!--Style for 2 frame images -->
+<style>
+  .cards-container {
+    display: flex;
+    gap: 24px;
+    padding: 40px 20px;
+  }
+
+  .card {
+    flex: 1;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #f3f0ff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: #555;
+    margin: 0;
+    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .card a {
+    font-size: 14px;
+    color: #6d3fc0;
+    text-decoration: none;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .card img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 8px;
+  }
+</style>
+<style>
+  .three-cards {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .three-card {
+    flex: 1;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #fff;
+  }
+
+  .three-card-icon {
+    width: 44px;
+    height: 44px;
+    background-color: #f3f0ff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .three-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .three-card p {
+    font-size: 14px;
+    color: #555;
+    margin: 0;
+    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+</style>
+<style>
+  .three-box-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .three-box {
+    flex: 1;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #fff;
+  }
+
+  .three-box-icon {
+    width: 44px;
+    height: 44px;
+    background-color: #f3f0ff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .three-box h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .three-box p {
+    font-size: 14px;
+    color: #555;
+    margin: 0;
+    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+</style>
+ <style>
+  .sticky-section {
+    display: flex;
+    gap: 40px;
+    padding: 40px 20px;
+    align-items: flex-start;
+  }
+
+  .sticky-left {
+    flex: 1;
+    position: sticky;
+    top: 80px;
+    height: fit-content;
+  }
+
+  .sticky-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;              /* ← no gap so cards stack on each other */
+  }
+
+  .review-card {
+    position: sticky;    /* ← each card is sticky */
+    top: 80px;           /* ← all cards stick at same position */
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    margin-bottom: 20px;
+
+    /* each card stacks higher than previous */
+  }
+
+  /* each card gets a higher z-index so it covers previous */
+  .review-card:nth-child(1) { z-index: 1; }
+  .review-card:nth-child(2) { z-index: 2; }
+  .review-card:nth-child(3) { z-index: 3; }
+  .review-card:nth-child(4) { z-index: 4; }
+  .review-card:nth-child(5) { z-index: 5; }
+
+  .review-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+
+  .review-content {
+    padding: 20px;
+  }
+
+  .review-quote {
+    font-size: 28px;
+    color: #6d3fc0;
+    margin-bottom: 8px;
+  }
+
+  .review-stars {
+    color: #f5a623;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .review-stars span {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .review-content p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+</style>
+<!-- Style for table-->
+ <style>
+ /* Style for table*/
+.comp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.comp-table thead tr { background: #f5f4ff; }
+.comp-table th { padding: 12px 16px; text-align: left; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: #888; border-bottom: 1px solid #e5e5e5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.comp-table th.guestcam { color: #6c5ce7; }
+.comp-table td { padding: 14px 16px; border-bottom: 0.5px solid #e5e5e5; vertical-align: middle; color: #111; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.comp-table td.feature { font-weight: 600; font-size: 13px; }
+.comp-table td.generic-col { color: #888; }
+.comp-table tr:last-child td { border-bottom: none; }
+.wrapper { border: 0.5px solid #e5e5e5; border-radius: 12px; overflow: hidden; }
+</style>
+<!--FAQ questions styling-->
+<style>
+  .faq-section {
+    display: flex;
+    gap: 50px;
+    padding: 60px 40px;
+    background-color: #f8f8fb;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .faq-left {
+    flex: 0 0 280px;
+  }
+
+  .faq-left h2 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #111;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .faq-right {
+    flex: 1;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0;
+  }
+
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    gap: 16px;
+  }
+
+  .faq-question span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+
+  .faq-chevron {
+    font-size: 14px;
+    color: #555;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-answer {
+    display: none;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+    margin-top: 12px;
+  }
+
+  .faq-item.open .faq-answer {
+    display: block;
+  }
+
+  .faq-item.open .faq-chevron {
+    transform: rotate(180deg);
+  }
+</style>
+</head>
+<body>
+   <nav>
+      <a href="Guestcam.html">
+        <img src="Screenshot 2026-05-24 110342.png" alt="GuestCam logo showing a circular camera icon
+         next to the brand name on a plain white background">
+      </a>
+      <div class="nav-links">
+        <a href="product.html">
+          <button class="btn">Product </button>
+        </a>
+        <a href="Pricing.html">
+          <button class="btn">Pricing</button>
+        </a>
+        <a href="about.html">
+          <button class="btn">About</button>
+        </a>
+        <a href="login.html">
+          <button class="btn">Login</button>
+        </a>
+        <a href="getstarted.html">
+          <button class="btn-getstarted">Get Started</button>
+        </a>
+      </div>
+   </nav>
+   <div style="display: flex; align-items: flex-start; gap: 40px; padding: 10px; flex-wrap: wrap;">
+   
+   <section style="margin-top:100px; flex: 1.5;">
+    <a href="reviews.html">
+    <img src="Screenshot 2026-05-24 140929.png" alt="A screenshot of the GuestCam homepage showing a
+     large headline that reads 'Your Ultimate Guest Management Solution' with a subheadline that reads 
+     'Streamline your guest experience with our all-in-one platform' and a call-to-action button that
+      says 'Get Started Now' on a plain white background"></a>
+      <h1 style="font-size: 70px;">Every Photo and Video <br>
+        Your Guests Capture.<br> <span style="background-color: #ccff99; font-size:70px; padding: 0 6px; border-radius: 
+        4px;">In One Private Gallery</span>
+      </h1>
+      <p style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;font-size:16px;">GuestCam helps you collect every guest photo, video, and voice message in one private online album, using a simple QR code or link. No app download, no sign-up.
+      </p></section>
+
+   <aside style="margin-top:40px; flex: 1;">
+    <video controls autoplay muted loop style="width: 100%; max-width: 500px; height: 500px; object-fit: cover;border-radius: 8px;">
+        <source src="vidssave.com Event Photo Sharing with QR Code + Digital Audio Guestbook. 720P.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+   </aside>
+   </div>
+
+   <div style="display: flex; align-items: center; gap: 20px; margin-top: 20px;">
+  <a href="eventgallery.html" style="display: block;">
+    <button style="background-color: #6d3fc0; color: white; border: none; padding: 10px 20px; cursor: pointer; font-size: 16px; border-radius: 6px;">Create My Event Gallery</button>
+  </a>
+  <a href="Demo.html" style="display: block;">
+    <button style="background-color: transparent; color: #6d3fc0; border: 1px solid #e5ddf7; padding: 10px 20px; cursor: pointer; font-size: 16px; border-radius: 6px;">Try Live Demo</button>
+  </a>
+</div>
+
+<p style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;font-size:18px;">Trusted for events by leading brands.
+</p>
+
+<!-- MARQUEE — closed properly -->
+<div class="marquee-container">
+  <div class="marquee-track">
+    <!-- logos first set -->
+    <div class="marquee-set">
+      <img src="Tebra.png" alt="Tebra">
+      <img src="paypal.png" alt="PayPal">
+      <img src="Nestle.png" alt="Nestle">
+      <img src="Fairlife.png" alt="Fairlife">
+      <img src="nestle.png" alt="Nestle">
+    </div>
+    <!-- logos second set — exact copy for seamless loop -->
+    <div class="marquee-set">
+      <img src="Tebra.png" alt="Tebra">
+      <img src="paypal.png" alt="PayPal">
+      <img src="Nestle.png" alt="Nestle">
+      <img src="Fairlife.png" alt="Fairlife">
+      <img src="nestle.png" alt="Nestle">
+    </div>
+  </div>
+</div>  <!-- ← marquee-container closes here -->
+
+<!-- EVENTS SECTION — outside marquee -->
+<div class="events-section">
+  <h2>What kind of event are you hosting?</h2>
+  <p style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;font-size:16px;">Pick your event type and see exactly how GuestCam works for you.</p>
+
+  <div class="events-grid">
+
+    <div class="event-card">
+      <img src="wedding photo.png" alt="Weddings">
+      <div class="event-card-text">
+        <h3>Weddings</h3>
+        <a href="weddings.html">Explore Wedding Photo Sharing</a>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <img src="party.png" alt="Parties">
+      <div class="event-card-text">
+        <h3>Parties & Birthdays</h3>
+        <a href="parties.html">Explore Party Photo Sharing</a>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <img src="corporate.png" alt="Corporate">
+      <div class="event-card-text">
+        <h3>Corporate Events</h3>
+        <a href="corporate.html">Corporate Event Photo Sharing</a>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <img src="bday.png" alt="Bday Parties">
+      <div class="event-card-text">
+        <h3>Birthday Parties</h3>
+        <a href="events.html">BirthdayParty Photo Sharing</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FEATURES BAR — outside marquee -->
+<div class="features-bar">
+
+  <div class="feature-item">
+    <span class="icon">👥</span>
+    <span>Unlimited Guests</span>
+  </div>
+
+  <div class="feature-item">
+    <span class="icon">📷</span>
+    <span>Unlimited Photo & Video Uploads</span>
+  </div>
+
+  <div class="feature-item">
+    <span class="icon">☁️</span>
+    <span>Up to 12 Months for Uploads</span>
+  </div>
+
+  <div class="feature-item">
+    <span class="icon">🗄️</span>
+    <span>Up to 14 Months of Storage</span>
+  </div>
+
+  <div class="feature-item">
+    <span class="icon">🎙️</span>
+    <span>Audio Guestbook Included</span>
+  </div>
+
+</div>
+
+<div>
+  <section style="margin-top: 50px;">.
+    <h2 style="font-size: 48px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin-bottom: 0px;">
+      Capture <span style="background-color: #ccff99;">Photos, Videos, and Voice</span><br>
+    Messages. One Platform. All Included.</h2>
+    <p style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;font-size:16px; margin-top: 5px;">
+      Every GuestCam plan comes with photo sharing and an audio guestbook, at no extra cost.</p>
+  </section>
+</div>
+
+<div class="cards-container">
+
+  <!-- Card 1 -->
+  <div class="card">
+    <div class="card-icon">📷</div>
+    <h3>Every guest becomes your photographer.</h3>
+    <p>Guests scan a QR code or tap a link and instantly upload their photos and videos 
+      <br> to your private album. Original quality, unlimited uploads, organized exactly how
+       <br> you want.</p>
+    <a href="photosharing.html">Learn about event photo sharing</a>
+    <img src="Guest taking photo.png" alt="Guests taking photos">
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card">
+    <div class="card-icon">🎙️</div>
+    <h3>Their voices, preserved forever.</h3>
+    <p>Guests leave heartfelt voicemails from any phone, no app needed. Whether you <br> set 
+      up a PhoneBooth at the venue or let guests dial in from home, every message <br> is
+       captured and stored alongside your photos.</p>
+    <a href="audioguestbook.html">Learn about audio guest book</a>
+    <img src="Audiobook (1).png" alt="Audio guestbook">
+  </div>
+
+</div>
+
+<section style="text-align: center; margin-top:150px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <h2 style="font-size: 42px;">
+    Built for the way real events actually <br>work.
+  </h2>
+  <p style="font-size: 16px; margin-top: 8px;">
+    The right <a href="platform.html" span style="color:#5a2fa8; text-decoration: none;">event photo sharing platform </span></a> feels effortless for guests 
+    and organized for hosts. GuestCam is built to be <br> both.</p>
+</section>
+
+<!-- THREE CARDS — outside marquee -->
+<div class="three-cards">
+
+  <!-- Card 1 -->
+  <div class="three-card">
+    <div class="three-card-icon">📱</div>
+    <h3>No app. No sign-up. No friction.</h3>
+    <p>Guests scan and upload in seconds from any device. No account creation, no download prompt, no confusion. When the moment is happening, the last thing anyone wants is an app install.</p>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="three-card">
+    <div class="three-card-icon">🗄️</div>
+    <h3>No Rush. Upload for months, keep for longer.</h3>
+    <p>Guests who missed the moment can still add photos weeks later. Your gallery stays live long after the event ends.</p>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="three-card">
+    <div class="three-card-icon">📒</div>
+    <h3>Galleries for every day, moment, or location</h3>
+    <p>Create standalone galleries or nest sub-galleries inside a main one. Separate the ceremony from the reception, day one from day three, or the guest uploads from the professional ones.</p>
+  </div>
+
+</div>
+<!-- THREE CARDS — outside marquee -->
+<div class="three-box-container">
+
+  <!-- Card 1 -->
+  <div class="three-box">
+    <div class="three-box-icon">📱</div>
+    <h3>MagicFind AI photo-finding</h3>
+    <p>Guests take a selfie and instantly find every photo they appear in, including professional photographer shots.</p>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="three-box">
+    <div class="three-box-icon">🗄️</div>
+    <h3>Live photo slideshow at your event</h3>
+    <p>Display guest uploads in real time on a screen at your venue as they happen.</p>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="three-box">
+    <div class="three-box-icon">📒</div>
+    <h3>1-click ZIP download</h3>
+    <p>Download every photo, video, and voicemail in one click. Everything in one folder, original quality, yours forever.</p>
+  </div>
+
+</div>
+<div class="sticky-section">
+
+  <!-- LEFT — stays fixed -->
+  <div class="sticky-left">
+    <div style="color: #f5a623; font-size: 20px;">★★★★★</div>
+    <p style="font-size: 14px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+      Rated <strong>4.9 out of 5</strong> from <a href="reviews.html" style="color:#6d3fc0;">190+ reviews</a>
+    </p>
+    <h2 style="font-size: 42px; font-weight: 900; line-height: 1.2; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+      Trusted by <span style="background-color: #ccff99;">thousands of events</span> around the world
+    </h2>
+    <a href="reviews.html" style="font-size: 14px; color: #6d3fc0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+      Read all 190+ GuestCam reviews
+    </a>
+    <br>
+    <button style="background-color: #6d3fc0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+             font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            border-radius: 6px;
+            margin-top:50px;">Create My Event Gallery
+            </button>
+    
+  </div>
+
+  <!-- RIGHT — cards stack on scroll -->
+  <div class="sticky-right">
+
+    <!-- Review Card 1 -->
+    <div class="review-card">
+      <img src="wedding photo.png" alt="Wedding photo">
+      <div class="review-content">
+        <div class="review-quote">❝</div>
+        <div class="review-stars">★★★★★ <span>Rated 5 out of 5</span></div>
+        <p>Highly recommended. Easy to use. Just scan the QR code and upload photos and videos onto folder.</p>
+      </div>
+    </div>
+
+    <!-- Review Card 2 -->
+    <div class="review-card">
+      <img src="party.png" alt="Party photo">
+      <div class="review-content">
+        <div class="review-quote">❝</div>
+        <div class="review-stars">★★★★★ <span>Rated 5 out of 5</span></div>
+        <p>Amazing experience! All our guests were able to upload their photos instantly.</p>
+      </div>
+    </div>
+
+    <!-- Review Card 3 -->
+    <div class="review-card">
+      <img src="corporate.png" alt="Corporate event">
+      <div class="review-content">
+        <div class="review-quote">❝</div>
+        <div class="review-stars">★★★★★ <span>Rated 5 out of 5</span></div>
+        <p>Used this for our corporate event and it worked flawlessly. No app download needed.</p>
+      </div>
+    </div>
+
+    <!-- Review Card 4 -->
+    <div class="review-card">
+      <img src="bday.png" alt="Birthday party">
+      <div class="review-content">
+        <div class="review-quote">❝</div>
+        <div class="review-stars">★★★★★ <span>Rated 5 out of 5</span></div>
+        <p>Perfect for our birthday party! Every guest could share their photos without any hassle.</p>
+      </div>
+    </div>
+
+    <!-- Review Card 5 -->
+    <div class="review-card">
+      <img src="Guest taking photo.png" alt="Guest photo">
+      <div class="review-content">
+        <div class="review-quote">❝</div>
+        <div class="review-stars">★★★★★ <span>Rated 5 out of 5</span></div>
+        <p>Absolutely loved GuestCam. Setup took less than 5 minutes and our guests found it so easy to use.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div>
+  <section style="text-align: center; margin-top:150px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+    <h2 style="font-size: 42px;">
+      More thoughtful than a shared <br>album. Easier than piecing tools <br>together.
+    </h2>
+    <p style="font-size: 16px; margin-top: 2px;">
+      GuestCam is built for real events, where you need one smooth experience for guests and one organized place<br> for everything afterward..</p>
+</div>
+<div class="wrapper">
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>WHAT MATTERS</th>
+        <th class="guestcam">GUESTCAM</th>
+        <th>GENERIC ALTERNATIVES</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="feature">Guest experience</td>
+        <td>No app needed, simple QR code or link</td>
+        <td class="generic-col">Often requires extra steps, accounts, or scattered sharing</td>
+      </tr>
+      <tr>
+        <td class="feature">Storage window</td>
+        <td>Up to 14 months</td>
+        <td class="generic-col">Often shorter or less event-friendly</td>
+      </tr>
+      <tr>
+        <td class="feature">Audio guestbook</td>
+        <td>Included with every plan</td>
+        <td class="generic-col">Usually requires a separate tool</td>
+      </tr>
+      <tr>
+        <td class="feature">MagicFind™ AI photo-finding</td>
+        <td>Built in</td>
+        <td class="generic-col">Usually not available</td>
+      </tr>
+      <tr>
+        <td class="feature">Event-focused setup</td>
+        <td>Designed specifically for weddings, parties, and events</td>
+        <td class="generic-col">Often adapted from general-purpose tools</td>
+      </tr>
+      <tr>
+        <td class="feature">Final download</td>
+        <td>1-click ZIP export</td>
+        <td class="generic-col">Often more manual or fragmented</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div style="margin-top:150px;">
+  <div class="faq-section">
+    <div class="faq-left">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+
+  <div class="faq-right">
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Do guests need to download an app?</span>
+        <span class="faq-chevron">&#8964;</span>
+      </div>
+      <div class="faq-answer">No, guests can upload photos and videos directly from their browser using a QR code or link. No app download or sign-up required.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Can I buy GuestCam months before my event?</span>
+        <span class="faq-chevron">&#8964;</span>
+      </div>
+      <div class="faq-answer">Yes! You can purchase GuestCam well in advance and activate your gallery whenever you're ready. Your plan won't start counting down until your event begins.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>My event already happened. Can I still use GuestCam?</span>
+        <span class="faq-chevron">&#8964;</span>
+      </div>
+      <div class="faq-answer">Absolutely. You can create a gallery after your event and share the link with guests so they can still upload their photos and videos.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Does GuestCam include an audio guestbook?</span>
+        <span class="faq-chevron">&#8964;</span>
+      </div>
+      <div class="faq-answer">Yes, every GuestCam plan includes an audio guestbook at no extra cost. Guests can leave voice messages from any phone, no app needed.</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
